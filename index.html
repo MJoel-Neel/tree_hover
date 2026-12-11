@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #333;
+        }
+
+        div {
+            width: 350px;
+            height: 350px;
+            border-radius: 5px;
+            margin: auto;
+            margin-top: 200px;
+            position: relative;
+        }
+
+        div img {
+            width: 100%;
+            height: 100%;
+        }
+
+        div #span1 {
+            position: absolute;
+            top: 0;
+            background-color: transparent;
+            left: 17%;
+            top: 20%;
+            border-width: 2px 0 2px 0;
+            border-style: solid;
+            border-color: #ddd; 
+        }
+
+        div #span2 {
+            position: absolute;
+            top: 0;
+            background-color: transparent;
+            left: 20%;
+            top: 17%;
+            border-width: 0 2px 0 2px;
+            border-style: solid;
+            border-color: #ddd;      
+        }
+
+        div:hover #span1 {
+            animation: span1 .55s ease-in-out 1 forwards 0.5s;
+        }
+        div:hover #span2{
+            animation: span2 .55s ease-in-out 1 forwards 0.5s;
+        }
+
+        @keyframes span1 {
+            from {
+                width: 0;
+                height: 200px;
+            }
+
+            to {
+                width: 230px;
+                height: 200px;
+            }
+        }
+
+        @keyframes span2 {
+            from {
+                height: 0;
+                width: 200px;
+            }
+
+            to {
+                height: 230px;
+                width: 200px;
+            }
+        }
+
+        div #span3{
+            width: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+        }
+        div:hover #span3{
+            transition: 2s ease;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <img src="tree.jpg" alt="">
+        <span id="span1"></span>
+        <span id="span2"></span>
+        <span id="span3"></span>
+    </div>
+</body>
+
+</html>

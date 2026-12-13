@@ -1,105 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body {
-            background-color: #333;
-        }
-
-        div {
-            width: 350px;
-            height: 350px;
-            border-radius: 5px;
-            margin: auto;
-            margin-top: 200px;
-            position: relative;
-        }
-
-        div img {
-            width: 100%;
-            height: 100%;
-        }
-
-        div #span1 {
-            position: absolute;
-            top: 0;
-            background-color: transparent;
-            left: 17%;
-            top: 20%;
-            border-width: 2px 0 2px 0;
-            border-style: solid;
-            border-color: #ddd; 
-        }
-
-        div #span2 {
-            position: absolute;
-            top: 0;
-            background-color: transparent;
-            left: 20%;
-            top: 17%;
-            border-width: 0 2px 0 2px;
-            border-style: solid;
-            border-color: #ddd;      
-        }
-
-        div:hover #span1 {
-            animation: span1 .55s ease-in-out 1 forwards 0.5s;
-        }
-        div:hover #span2{
-            animation: span2 .55s ease-in-out 1 forwards 0.5s;
-        }
-
-        @keyframes span1 {
-            from {
-                width: 0;
-                height: 200px;
-            }
-
-            to {
-                width: 230px;
-                height: 200px;
-            }
-        }
-
-        @keyframes span2 {
-            from {
-                height: 0;
-                width: 200px;
-            }
-
-            to {
-                height: 230px;
-                width: 200px;
-            }
-        }
-
-        div #span3{
-            width: 100%;
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.3);
-            opacity: 0;
-        }
-        div:hover #span3{
-            transition: 2s ease;
-            opacity: 1;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tree Hover — Bibliothèque d'effets visuels pour images</title>
+  <meta name="description"
+    content="Explorez plus de 300 effets visuels pour images : survol, overlays, 3D, distorsions, animations. Code source prêt à copier.">
+  <meta property="og:title" content="Tree Hover — Bibliothèque d'effets visuels">
+  <meta property="og:description" content="300+ effets CSS & JS pour sublimer vos images.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 
 <body>
-    <div>
-        <img src="tree.jpg" alt="">
-        <span id="span1"></span>
-        <span id="span2"></span>
-        <span id="span3"></span>
+  <header class="site-header">
+    <h1>Tree <span>Hover</span></h1>
+    <p>La bibliothèque d'effets visuels pour images</p>
+  </header>
+
+  <section class="controls" aria-label="Filtres">
+    <div class="search-row">
+      <input type="search" id="search" placeholder="Rechercher un effet, une catégorie, une technologie..."
+        aria-label="Rechercher">
+      <select id="sort" aria-label="Trier par">
+        <option value="default">Tri par défaut</option>
+        <option value="alpha">Alphabétique (A→Z)</option>
+        <option value="alpha-desc">Alphabétique (Z→A)</option>
+        <option value="difficulty">Difficulté (facile → expert)</option>
+        <option value="category">Catégorie</option>
+      </select>
     </div>
+
+    <div class="filters-row">
+      <select id="filter-category" aria-label="Catégorie">
+        <option value="">Toutes les catégories</option>
+      </select>
+      <select id="filter-trigger" aria-label="Déclencheur">
+        <option value="">Tous les déclencheurs</option>
+        <option value="hover">Hover</option>
+        <option value="click">Click</option>
+        <option value="mousemove">Mouse move</option>
+        <option value="scroll">Scroll</option>
+        <option value="autoplay">Autoplay</option>
+        <option value="touch">Touch</option>
+      </select>
+      <select id="filter-tech" aria-label="Technologie">
+        <option value="">Toutes les technologies</option>
+        <option value="css">CSS</option>
+        <option value="js">JavaScript</option>
+        <option value="svg">SVG</option>
+        <option value="canvas">Canvas</option>
+        <option value="webgl">WebGL</option>
+      </select>
+      <select id="filter-difficulty" aria-label="Difficulté">
+        <option value="">Toutes les difficultés</option>
+        <option value="facile">Facile</option>
+        <option value="intermediaire">Intermédiaire</option>
+        <option value="avance">Avancé</option>
+        <option value="expert">Expert</option>
+      </select>
+      <select id="filter-status" aria-label="Statut">
+        <option value="">Tous les statuts</option>
+        <option value="implemented">Disponibles</option>
+        <option value="pending">À venir</option>
+        <option value="favorites">Favoris</option>
+      </select>
+      <select id="per-page" aria-label="Résultats par page">
+        <option value="12">12 / page</option>
+        <option value="24" selected>24 / page</option>
+        <option value="48">48 / page</option>
+      </select>
+      <button id="reset-filters" class="btn btn-ghost">Réinitialiser</button>
+    </div>
+
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+  </section>
+
+  <main class="gallery" id="gallery"></main>
+
+  <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+
+  <!-- Modal fiche détaillée -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">×</button>
+      <div class="modal-demo" id="modal-demo"></div>
+      <div class="modal-body">
+        <h2 id="modal-title"></h2>
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <dl class="modal-meta">
+          <div>
+            <dt>Catégorie</dt>
+            <dd id="modal-category"></dd>
+          </div>
+          <div>
+            <dt>Déclencheur</dt>
+            <dd id="modal-trigger"></dd>
+          </div>
+          <div>
+            <dt>Technologie</dt>
+            <dd id="modal-tech"></dd>
+          </div>
+          <div>
+            <dt>Difficulté</dt>
+            <dd id="modal-difficulty"></dd>
+          </div>
+          <div>
+            <dt>Statut</dt>
+            <dd id="modal-status"></dd>
+          </div>
+        </dl>
+
+        <div class="modal-actions">
+          <button class="btn" id="btn-restart">↺ Relancer</button>
+          <button class="btn" id="btn-fav">☆ Favori</button>
+          <button class="btn" id="btn-share">🔗 Partager</button>
+        </div>
+
+        <div class="code-tabs" id="code-tabs" hidden>
+          <div class="tabs-header">
+            <button class="tab active" data-tab="html">HTML</button>
+            <button class="tab" data-tab="css">CSS</button>
+            <button class="tab" data-tab="js">JS</button>
+          </div>
+          <pre class="tab-content" id="code-content"><code></code></pre>
+          <button class="btn btn-copy" id="btn-copy">Copier le code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Tree Hover — Projet open source · <a href="docs/GUIDE_UTILISATION.md">Documentation</a></p>
+  </footer>
+
+  <script src="js/data.js" defer ></script>
+  <script src="js/webgl-effects.js" defer ></script>
+  <script src="js/app.js" defer ></script>
 </body>
 
 </html>

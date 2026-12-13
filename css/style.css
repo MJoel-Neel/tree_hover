@@ -1,0 +1,4357 @@
+/* ============================================================
+   TREE HOVER — Styles complets
+   ============================================================ */
+
+:root {
+  --bg: #14171a;
+  --bg-2: #1c2024;
+  --bg-3: #262b31;
+  --text: #e9ecef;
+  --text-dim: #8b939b;
+  --accent: #4dab5e;
+  --accent-hover: #5fc072;
+  --border: #2f343a;
+  --radius: 12px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  padding: 2rem 1.5rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.site-header h1 span {
+  color: var(--accent);
+}
+
+.site-header p {
+  color: var(--text-dim);
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* ─── CONTROLS ─── */
+.controls {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.search-row input,
+.controls select,
+.controls button {
+  background: var(--bg-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.controls select {
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.controls input:focus,
+.controls select:focus,
+.controls button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(77, 171, 94, 0.25);
+}
+
+.filters-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-3);
+  border-color: var(--accent);
+}
+
+.results-count {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.results-count strong {
+  color: var(--accent);
+}
+
+/* ─── GALLERY ─── */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.demo-tile {
+  background: var(--bg-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  aspect-ratio: 4 / 3;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.demo-tile:hover, .demo-tile:focus-visible {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.demo-tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.demo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.4s ease, opacity 0.4s ease;
+}
+
+.demo-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  padding: 1.2rem 0.9rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.demo-label .badge {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.demo-label .badge.pending {
+  background: #b57e1a;
+}
+
+.demo-tile .fx-overlay,
+.demo-tile .fx-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+.demo-tile .fx-content span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.demo-tile .details-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.8rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.demo-tile .details-btn:hover {
+  background: var(--accent);
+}
+
+/* ============================================================
+   EFFETS — HOVER / TRANSFORMATIONS
+   ============================================================ */
+.fx-scale-up:hover .demo-image,
+.fx-scale-up:focus-visible .demo-image {
+  transform: scale(1.15);
+}
+
+.fx-scale-down .demo-image {
+  transform: scale(1.1);
+}
+
+.fx-scale-down:hover .demo-image,
+.fx-scale-down:focus-visible .demo-image {
+  transform: scale(1);
+}
+
+.fx-zoom-in:hover .demo-image,
+.fx-zoom-in:focus-visible .demo-image {
+  transform: scale(1.35);
+}
+
+.fx-zoom-in-top {
+  overflow: hidden;
+}
+
+.fx-zoom-in-top .demo-image {
+  transform-origin: top center;
+}
+
+.fx-zoom-in-top:hover .demo-image,
+.fx-zoom-in-top:focus-visible .demo-image {
+  transform: scale(1.3);
+}
+
+.fx-zoom-in-bottom {
+  overflow: hidden;
+}
+
+.fx-zoom-in-bottom .demo-image {
+  transform-origin: bottom center;
+}
+
+.fx-zoom-in-bottom:hover .demo-image,
+.fx-zoom-in-bottom:focus-visible .demo-image {
+  transform: scale(1.3);
+}
+
+.fx-translate-up:hover .demo-image,
+.fx-translate-up:focus-visible .demo-image {
+  transform: translateY(-12%);
+}
+
+.fx-translate-right:hover .demo-image,
+.fx-translate-right:focus-visible .demo-image {
+  transform: translateX(12%);
+}
+
+.fx-slide-up {
+  overflow: hidden;
+}
+
+.fx-slide-up .demo-image {
+  transform: translateY(15%);
+}
+
+.fx-slide-up:hover .demo-image,
+.fx-slide-up:focus-visible .demo-image {
+  transform: translateY(0);
+}
+
+.fx-slide-down {
+  overflow: hidden;
+}
+
+.fx-slide-down .demo-image {
+  transform: translateY(-15%);
+}
+
+.fx-slide-down:hover .demo-image,
+.fx-slide-down:focus-visible .demo-image {
+  transform: translateY(0);
+}
+
+.fx-rotate:hover .demo-image,
+.fx-rotate:focus-visible .demo-image {
+  transform: rotate(6deg) scale(1.05);
+}
+
+.fx-rotate-x {
+  perspective: 600px;
+}
+
+.fx-rotate-x .demo-image {
+  transition: transform 0.5s ease;
+}
+
+.fx-rotate-x:hover .demo-image,
+.fx-rotate-x:focus-visible .demo-image {
+  transform: rotateX(25deg) scale(1.05);
+}
+
+.fx-skew:hover .demo-image,
+.fx-skew:focus-visible .demo-image {
+  transform: skew(-6deg) scale(1.1);
+}
+
+.fx-flip-horizontal:hover .demo-image,
+.fx-flip-horizontal:focus-visible .demo-image {
+  transform: rotateY(180deg);
+}
+
+.fx-flip-vertical:hover .demo-image,
+.fx-flip-vertical:focus-visible .demo-image {
+  transform: rotateX(180deg);
+}
+
+.fx-bounce:hover .demo-image,
+.fx-bounce:focus-visible .demo-image {
+  animation: fxBounce 0.8s ease;
+}
+
+@keyframes fxBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  20% {
+    transform: translateY(-15%);
+  }
+
+  40% {
+    transform: translateY(0);
+  }
+
+  60% {
+    transform: translateY(-8%);
+  }
+
+  80% {
+    transform: translateY(0);
+  }
+}
+
+.fx-pulse-hover:hover .demo-image,
+.fx-pulse-hover:focus-visible .demo-image {
+  animation: fxPulseHover 0.8s ease;
+}
+
+@keyframes fxPulseHover {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* ============================================================
+   EFFETS — COULEURS / FILTRES
+   ============================================================ */
+.fx-brightness-up:hover .demo-image,
+.fx-brightness-up:focus-visible .demo-image {
+  filter: brightness(1.3);
+}
+
+.fx-brightness-down:hover .demo-image,
+.fx-brightness-down:focus-visible .demo-image {
+  filter: brightness(0.55);
+}
+
+.fx-contrast-up:hover .demo-image,
+.fx-contrast-up:focus-visible .demo-image {
+  filter: contrast(1.4);
+}
+
+.fx-saturate:hover .demo-image,
+.fx-saturate:focus-visible .demo-image {
+  filter: saturate(1.8);
+}
+
+.fx-grayscale:hover .demo-image,
+.fx-grayscale:focus-visible .demo-image {
+  filter: grayscale(100%);
+}
+
+.fx-grayscale-to-color .demo-image {
+  filter: grayscale(100%);
+}
+
+.fx-grayscale-to-color:hover .demo-image,
+.fx-grayscale-to-color:focus-visible .demo-image {
+  filter: grayscale(0%);
+}
+
+.fx-sepia:hover .demo-image,
+.fx-sepia:focus-visible .demo-image {
+  filter: sepia(0.9);
+}
+
+.fx-blur-hover:hover .demo-image,
+.fx-blur-hover:focus-visible .demo-image {
+  filter: blur(6px);
+  transform: scale(1.05);
+}
+
+.fx-hue-rotate:hover .demo-image,
+.fx-hue-rotate:focus-visible .demo-image {
+  filter: hue-rotate(120deg);
+}
+
+.fx-invert:hover .demo-image,
+.fx-invert:focus-visible .demo-image {
+  filter: invert(1);
+}
+
+.fx-fade-in .demo-image {
+  opacity: 0.25;
+}
+
+.fx-fade-in:hover .demo-image,
+.fx-fade-in:focus-visible .demo-image {
+  opacity: 1;
+}
+
+.fx-glow {
+  transition: box-shadow 0.4s ease;
+}
+
+.fx-glow:hover, .fx-glow:focus-visible {
+  box-shadow: 0 0 30px rgba(77, 171, 94, 0.7), 0 0 60px rgba(77, 171, 94, 0.4);
+}
+
+.fx-light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-light-sweep::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fx-light-sweep:hover::before,
+.fx-light-sweep:focus-visible::before {
+  left: 130%;
+}
+
+.fx-vignette {
+  position: relative;
+}
+
+.fx-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 55%, rgba(0, 0, 0, 0.75) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-vignette:hover::after,
+.fx-vignette:focus-visible::after {
+  opacity: 1;
+}
+
+/* ============================================================
+   EFFETS — BORDURES
+   ============================================================ */
+.fx-border-reveal {
+  position: relative;
+}
+
+.fx-border-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  opacity: 0;
+  transform: scale(1.15);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-border-reveal:hover::before,
+.fx-border-reveal:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fx-border-glow {
+  position: relative;
+}
+
+.fx-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 24px var(--accent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-border-glow:hover::before,
+.fx-border-glow:focus-visible::before {
+  opacity: 1;
+}
+
+.fx-border-pulse {
+  position: relative;
+}
+
+.fx-border-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-border-pulse:hover::before,
+.fx-border-pulse:focus-visible::before {
+  animation: fxBorderPulse 1.5s ease-out;
+}
+
+@keyframes fxBorderPulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+.fx-border-draw {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-border-draw::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0);
+  transition: clip-path 0.6s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-border-draw:hover::before,
+.fx-border-draw:focus-visible::before {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 100%, 0 0);
+}
+
+.fx-dashed-border {
+  position: relative;
+}
+
+.fx-dashed-border::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 2px dashed #fff;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-dashed-border:hover::before,
+.fx-dashed-border:focus-visible::before {
+  opacity: 1;
+  animation: fxDashMove 4s linear infinite;
+}
+
+@keyframes fxDashMove {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fx-rotating-border {
+  position: relative;
+}
+
+.fx-rotating-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: conic-gradient(from 0deg, transparent 0%, var(--accent) 25%, transparent 50%);
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s;
+}
+
+.fx-rotating-border:hover::before,
+.fx-rotating-border:focus-visible::before {
+  opacity: 1;
+  animation: fxRotBorder 3s linear infinite;
+}
+
+@keyframes fxRotBorder {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fx-animated-gradient-border {
+  position: relative;
+}
+
+.fx-animated-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #ff006e, #fb5607, #ffbe0b, #8338ec, #3a86ff);
+  background-size: 300% 300%;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.fx-animated-gradient-border:hover::before,
+.fx-animated-gradient-border:focus-visible::before {
+  opacity: 1;
+  animation: fxGradBorder 3s linear infinite;
+}
+
+@keyframes fxGradBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.fx-neon-border {
+  position: relative;
+}
+
+.fx-neon-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #00ffe0;
+  border-radius: inherit;
+  box-shadow: 0 0 15px #00ffe0, inset 0 0 15px rgba(0, 255, 224, 0.3);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-neon-border:hover::before,
+.fx-neon-border:focus-visible::before {
+  opacity: 1;
+}
+
+.fx-corner-brackets {
+  position: relative;
+}
+
+.fx-corner-brackets::before,
+.fx-corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-corner-brackets::before {
+  top: 14px;
+  left: 14px;
+  border-right: none;
+  border-bottom: none;
+  transform: translate(-10px, -10px);
+}
+
+.fx-corner-brackets::after {
+  bottom: 14px;
+  right: 14px;
+  border-left: none;
+  border-top: none;
+  transform: translate(10px, 10px);
+}
+
+.fx-corner-brackets:hover::before,
+.fx-corner-brackets:hover::after,
+.fx-corner-brackets:focus-visible::before,
+.fx-corner-brackets:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ============================================================
+   EFFETS — OVERLAYS
+   ============================================================ */
+.fx-dark-overlay {
+  position: relative;
+}
+
+.fx-dark-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-dark-overlay:hover::after,
+.fx-dark-overlay:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-light-overlay {
+  position: relative;
+}
+
+.fx-light-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-light-overlay:hover::after,
+.fx-light-overlay:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-color-overlay {
+  position: relative;
+}
+
+.fx-color-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(77, 171, 94, 0.55);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-color-overlay:hover::after,
+.fx-color-overlay:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-gradient-overlay {
+  position: relative;
+}
+
+.fx-gradient-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-gradient-overlay:hover::after,
+.fx-gradient-overlay:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-blur-overlay {
+  position: relative;
+}
+
+.fx-blur-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-blur-overlay:hover::after,
+.fx-blur-overlay:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-glass-overlay {
+  position: relative;
+}
+
+.fx-glass-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 20%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px) saturate(1.5);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-glass-overlay:hover::after,
+.fx-glass-overlay:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fx-frosted-glass {
+  position: relative;
+}
+
+.fx-frosted-glass::after {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px) saturate(2);
+  -webkit-backdrop-filter: blur(15px) saturate(2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-frosted-glass:hover::after,
+.fx-frosted-glass:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fx-text-reveal .fx-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.fx-text-reveal .fx-overlay span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.fx-text-reveal:hover .fx-overlay,
+.fx-text-reveal:focus-visible .fx-overlay {
+  opacity: 1;
+}
+
+.fx-text-reveal:hover .fx-overlay span,
+.fx-text-reveal:focus-visible .fx-overlay span {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.fx-bottom-caption {
+  position: relative;
+}
+
+.fx-bottom-caption .fx-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 50%);
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 1rem 1.2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 2;
+}
+
+.fx-bottom-caption .fx-overlay span {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.fx-bottom-caption:hover .fx-overlay,
+.fx-bottom-caption:focus-visible .fx-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-icon-reveal .fx-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 2;
+}
+
+.fx-icon-reveal .fx-overlay span {
+  font-size: 2.5rem;
+  transform: scale(0) rotate(-90deg);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  display: inline-block;
+}
+
+.fx-icon-reveal:hover .fx-overlay,
+.fx-icon-reveal:focus-visible .fx-overlay {
+  opacity: 1;
+}
+
+.fx-icon-reveal:hover .fx-overlay span,
+.fx-icon-reveal:focus-visible .fx-overlay span {
+  transform: scale(1) rotate(0);
+}
+
+.fx-expanding-circle {
+  position: relative;
+}
+
+.fx-expanding-circle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(77, 171, 94, 0.7);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-expanding-circle:hover::after,
+.fx-expanding-circle:focus-visible::after {
+  width: 150%;
+  height: 150%;
+}
+
+/* ============================================================
+   EFFETS — MOVEMENT
+   ============================================================ */
+.fx-image-pan .demo-image {
+  transform: scale(1.2) translateX(-3%);
+}
+
+.fx-image-pan:hover .demo-image,
+.fx-image-pan:focus-visible .demo-image {
+  transform: scale(1.2) translateX(3%);
+}
+
+.fx-ken-burns .demo-image {
+  animation: fxKenBurns 10s ease-in-out infinite alternate;
+}
+
+@keyframes fxKenBurns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  100% {
+    transform: scale(1.2) translate(-5%, -3%);
+  }
+}
+
+.fx-tilt-3d {
+  perspective: 800px;
+}
+
+.fx-tilt-3d .demo-image {
+  transition: transform 0.15s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fx-parallax .demo-image {
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+.fx-mouse-tracking .demo-image {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* ============================================================
+   EFFETS — REVEAL & MASK
+   ============================================================ */
+.fx-fade-reveal {
+  position: relative;
+}
+
+.fx-fade-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-fade-reveal:hover::after,
+.fx-fade-reveal:focus-visible::after {
+  opacity: 0;
+}
+
+.fx-scale-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-scale-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-scale-reveal:hover::after,
+.fx-scale-reveal:focus-visible::after {
+  transform: scale(0);
+}
+
+.fx-diag-reveal {
+  position: relative;
+}
+
+.fx-diag-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-diag-reveal:hover::after,
+.fx-diag-reveal:focus-visible::after {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+.fx-circular-reveal {
+  position: relative;
+}
+
+.fx-circular-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-circular-reveal:hover::after,
+.fx-circular-reveal:focus-visible::after {
+  clip-path: circle(75% at 50% 50%);
+}
+
+.fx-wipe-reveal {
+  position: relative;
+}
+
+.fx-wipe-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  transform: translateX(0);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-wipe-reveal:hover::after,
+.fx-wipe-reveal:focus-visible::after {
+  transform: translateX(100%);
+}
+
+.fx-curtain-open {
+  position: relative;
+}
+
+.fx-curtain-open::before,
+.fx-curtain-open::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--bg-2);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-curtain-open::before {
+  left: 0;
+}
+
+.fx-curtain-open::after {
+  right: 0;
+}
+
+.fx-curtain-open:hover::before,
+.fx-curtain-open:focus-visible::before {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.fx-curtain-open:hover::after,
+.fx-curtain-open:focus-visible::after {
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+
+/* ============================================================
+   EFFETS — 3D
+   ============================================================ */
+.fx-card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fx-card-lift:hover, .fx-card-lift:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.fx-reflection .demo-image {
+  transition: transform 0.4s ease;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.fx-reflection:hover .demo-image,
+.fx-reflection:focus-visible .demo-image {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.fx-flip-3d-card {
+  perspective: 1000px;
+}
+
+.fx-flip-3d-card .demo-image {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.fx-flip-3d-card:hover .demo-image,
+.fx-flip-3d-card:focus-visible .demo-image {
+  transform: rotateY(180deg);
+}
+
+.fx-holographic {
+  position: relative;
+}
+
+.fx-holographic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg,
+      rgba(255, 0, 128, 0.4), rgba(0, 200, 255, 0.4), rgba(128, 255, 0, 0.4),
+      rgba(255, 255, 0, 0.4), rgba(255, 0, 128, 0.4));
+  background-size: 300% 300%;
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-holographic:hover::after,
+.fx-holographic:focus-visible::after {
+  opacity: 1;
+  animation: fxHoloshift 4s linear infinite;
+}
+
+@keyframes fxHoloshift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+.fx-metallic-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-metallic-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-metallic-shine:hover::after,
+.fx-metallic-shine:focus-visible::after {
+  left: 130%;
+}
+
+/* ============================================================
+   EFFETS — CURSOR
+   ============================================================ */
+.fx-cursor-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-cursor-spotlight::before {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(77, 171, 94, 0.6) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+  mix-blend-mode: screen;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+}
+
+.fx-cursor-spotlight:hover::before {
+  opacity: 1;
+}
+
+.fx-cursor-glow {
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+
+.fx-cursor-glow::before {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(77, 171, 94, 0.9), transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  z-index: 3;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.fx-cursor-glow:hover::before {
+  opacity: 1;
+}
+
+.fx-cursor-ripple {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.fx-cursor-ripple .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(77, 171, 94, 0.5);
+  transform: translate(-50%, -50%) scale(0);
+  animation: fxRippleAnim 0.8s ease-out forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes fxRippleAnim {
+  to {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+.fx-cursor-trail {
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+
+.fx-cursor-trail .trail-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  animation: fxTrailFade 0.8s ease-out forwards;
+}
+
+@keyframes fxTrailFade {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+.fx-magnetic-hover .demo-image {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+.fx-click-to-zoom .demo-image {
+  transition: transform 0.4s ease;
+  cursor: zoom-in;
+}
+
+.fx-click-to-zoom.is-zoomed .demo-image {
+  transform: scale(1.6);
+  cursor: zoom-out;
+}
+
+/* ============================================================
+   EFFETS — DISTORTION
+   ============================================================ */
+.fx-rgb-split .demo-image {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.fx-rgb-split:hover .demo-image,
+.fx-rgb-split:focus-visible .demo-image {
+  filter: drop-shadow(-3px 0 0 rgba(255, 0, 80, 0.6)) drop-shadow(3px 0 0 rgba(0, 200, 255, 0.6));
+  transform: translateX(2px);
+}
+
+.fx-glitch {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-glitch:hover .demo-image,
+.fx-glitch:focus-visible .demo-image {
+  animation: fxGlitch 0.4s steps(2) infinite;
+}
+
+@keyframes fxGlitch {
+  0%, 100% {
+    transform: translate(0);
+    filter: hue-rotate(0);
+  }
+
+  20% {
+    transform: translate(-3px, 2px);
+    filter: hue-rotate(90deg);
+  }
+
+  40% {
+    transform: translate(3px, -2px);
+    filter: hue-rotate(180deg);
+  }
+
+  60% {
+    transform: translate(-2px, -1px);
+    filter: hue-rotate(270deg);
+  }
+
+  80% {
+    transform: translate(2px, 1px);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.fx-chromatic-aberration:hover .demo-image,
+.fx-chromatic-aberration:focus-visible .demo-image {
+  filter: drop-shadow(4px 0 0 rgba(255, 0, 0, 0.7)) drop-shadow(-4px 0 0 rgba(0, 255, 255, 0.7));
+}
+
+.fx-pixelation:hover .demo-image,
+.fx-pixelation:focus-visible .demo-image {
+  image-rendering: pixelated;
+  filter: contrast(2) saturate(1.5);
+  transform: scale(1.02);
+}
+
+.fx-scanline {
+  position: relative;
+}
+
+.fx-scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0px, rgba(0, 0, 0, 0.3) 1px,
+      transparent 1px, transparent 3px);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-scanline:hover::after,
+.fx-scanline:focus-visible::after {
+  opacity: 1;
+  animation: fxScanMove 8s linear infinite;
+}
+
+@keyframes fxScanMove {
+  to {
+    background-position: 0 100px;
+  }
+}
+
+/* ============================================================
+   EFFETS — CONTINUOUS
+   ============================================================ */
+.fx-floating .demo-image {
+  animation: fxFloating 4s ease-in-out infinite;
+}
+
+@keyframes fxFloating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.fx-bobbing .demo-image {
+  animation: fxBobbing 2s ease-in-out infinite;
+}
+
+@keyframes fxBobbing {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.fx-breathing .demo-image {
+  animation: fxBreathing 4s ease-in-out infinite;
+}
+
+@keyframes fxBreathing {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.fx-pulse-cont .demo-image {
+  animation: fxPulseCont 2s ease-in-out infinite;
+}
+
+@keyframes fxPulseCont {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.fx-glow-pulse {
+  animation: fxGlowPulse 2s ease-in-out infinite;
+}
+
+@keyframes fxGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(77, 171, 94, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(77, 171, 94, 0.8), 0 0 50px rgba(77, 171, 94, 0.4);
+  }
+}
+
+.fx-rotating-cont .demo-image {
+  animation: fxRotCont 12s linear infinite;
+}
+
+@keyframes fxRotCont {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fx-shine-loop {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-shine-loop::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-25deg);
+  animation: fxShineLoop 3s ease-in-out infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes fxShineLoop {
+  0% {
+    left: -100%;
+  }
+
+  60%, 100% {
+    left: 130%;
+  }
+}
+
+.fx-flicker .demo-image {
+  animation: fxFlicker 4s linear infinite;
+}
+
+@keyframes fxFlicker {
+  0%, 100%, 20%, 22%, 40%, 42%, 60%, 62%, 80%, 82% {
+    opacity: 1;
+  }
+
+  21%, 41%, 61%, 81% {
+    opacity: 0.3;
+  }
+}
+
+/* ============================================================
+   EFFETS — CLICK
+   ============================================================ */
+.fx-click-expand .demo-image {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fx-click-expand.is-expanded .demo-image {
+  transform: scale(1.5);
+}
+
+.fx-click-flip {
+  perspective: 800px;
+}
+
+.fx-click-flip .demo-image {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fx-click-flip.is-flipped .demo-image {
+  transform: rotateY(180deg);
+}
+
+.fx-click-pulse.is-pulsing .demo-image {
+  animation: fxPulseCont 0.5s ease;
+}
+
+/* ============================================================
+   EFFETS — SCROLL
+   ============================================================ */
+.fx-scroll-fade-in .demo-image {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.fx-scroll-fade-in.in-view .demo-image {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-scroll-zoom-in .demo-image {
+  transform: scale(0.7);
+  transition: transform 0.8s ease;
+}
+
+.fx-scroll-zoom-in.in-view .demo-image {
+  transform: scale(1);
+}
+
+/* ============================================================
+   EFFETS — TRANSITIONS
+   ============================================================ */
+.fx-crossfade {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-crossfade .demo-image {
+  transition: opacity 0.6s ease;
+}
+
+.fx-crossfade .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.fx-crossfade:hover .demo-image,
+.fx-crossfade:focus-visible .demo-image {
+  opacity: 0;
+}
+
+.fx-crossfade:hover .swap-image,
+.fx-crossfade:focus-visible .swap-image {
+  opacity: 1;
+}
+
+.fx-fade-swap {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-fade-swap .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.fx-fade-swap:hover .swap-image,
+.fx-fade-swap:focus-visible .swap-image {
+  opacity: 1;
+}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  min-width: 40px;
+  height: 40px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition);
+}
+
+.pagination button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pagination button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal {
+  background: var(--bg-2);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.3s ease;
+  border: 1px solid var(--border);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 38px;
+  height: 38px;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: #fff;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--accent);
+}
+
+.modal-demo {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-3);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-demo .demo-tile {
+  width: 70%;
+  max-width: 400px;
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+}
+
+.modal-demo .pending-msg {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.modal-demo .pending-msg strong {
+  color: #dba94a;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-body h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-desc {
+  color: var(--text-dim);
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+
+.modal-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+  padding: 1rem;
+  background: var(--bg-3);
+  border-radius: 10px;
+}
+
+.modal-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.modal-meta dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+.modal-meta dd {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.modal-actions .btn {
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+}
+
+.code-tabs {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.code-tabs[hidden] {
+  display: none;
+}
+
+.tabs-header {
+  display: flex;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab-content {
+  background: var(--bg);
+  padding: 1rem;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.78rem;
+  color: #c8d3d9;
+  overflow-x: auto;
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre;
+  margin: 0;
+}
+
+.btn-copy {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  padding: 0.7rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GROUPE A — Effets CSS purs
+   ═══════════════════════════════════════════════════════════ */
+
+/* — Zoom / Translate / Slide — */
+.fx-zoom-out .demo-image {
+  transform: scale(1.2);
+}
+
+.fx-zoom-out:hover .demo-image, .fx-zoom-out:focus-visible .demo-image {
+  transform: scale(1);
+}
+
+.fx-zoom-in-left .demo-image {
+  transform-origin: left center;
+}
+
+.fx-zoom-in-left:hover .demo-image, .fx-zoom-in-left:focus-visible .demo-image {
+  transform: scale(1.3);
+}
+
+.fx-zoom-in-right .demo-image {
+  transform-origin: right center;
+}
+
+.fx-zoom-in-right:hover .demo-image, .fx-zoom-in-right:focus-visible .demo-image {
+  transform: scale(1.3);
+}
+
+.fx-translate-down:hover .demo-image, .fx-translate-down:focus-visible .demo-image {
+  transform: translateY(12%);
+}
+
+.fx-translate-left:hover .demo-image, .fx-translate-left:focus-visible .demo-image {
+  transform: translateX(-12%);
+}
+
+.fx-float-up {
+  transition: transform 0.4s ease;
+}
+
+.fx-float-up:hover, .fx-float-up:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.fx-float-down {
+  transition: transform 0.4s ease;
+}
+
+.fx-float-down:hover, .fx-float-down:focus-visible {
+  transform: translateY(8px);
+}
+
+.fx-slide-left {
+  overflow: hidden;
+}
+
+.fx-slide-left .demo-image {
+  transform: translateX(-15%);
+}
+
+.fx-slide-left:hover .demo-image, .fx-slide-left:focus-visible .demo-image {
+  transform: translateX(0);
+}
+
+.fx-slide-right {
+  overflow: hidden;
+}
+
+.fx-slide-right .demo-image {
+  transform: translateX(15%);
+}
+
+.fx-slide-right:hover .demo-image, .fx-slide-right:focus-visible .demo-image {
+  transform: translateX(0);
+}
+
+/* — Rotations 3D — */
+.fx-rotate-3d {
+  perspective: 800px;
+}
+
+.fx-rotate-3d .demo-image {
+  transition: transform 0.6s ease;
+}
+
+.fx-rotate-3d:hover .demo-image, .fx-rotate-3d:focus-visible .demo-image {
+  transform: rotate3d(1, 1, 0, 25deg) scale(1.05);
+}
+
+.fx-rotate-y {
+  perspective: 800px;
+}
+
+.fx-rotate-y .demo-image {
+  transition: transform 0.6s ease;
+}
+
+.fx-rotate-y:hover .demo-image, .fx-rotate-y:focus-visible .demo-image {
+  transform: rotateY(25deg) scale(1.05);
+}
+
+.fx-rotate-z:hover .demo-image, .fx-rotate-z:focus-visible .demo-image {
+  transform: rotate(15deg) scale(1.05);
+}
+
+.fx-flip-3d {
+  perspective: 1000px;
+}
+
+.fx-flip-3d .demo-image {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.fx-flip-3d:hover .demo-image, .fx-flip-3d:focus-visible .demo-image {
+  transform: rotateY(180deg);
+}
+
+.fx-perspective-tilt {
+  perspective: 600px;
+}
+
+.fx-perspective-tilt .demo-image {
+  transition: transform 0.5s ease;
+}
+
+.fx-perspective-tilt:hover .demo-image, .fx-perspective-tilt:focus-visible .demo-image {
+  transform: rotateX(20deg) rotateY(-15deg) scale(1.05);
+}
+
+/* — Animations keyframes — */
+.fx-swing:hover .demo-image, .fx-swing:focus-visible .demo-image {
+  animation: fxSwing 0.8s ease;
+}
+
+@keyframes fxSwing {
+  20% {
+    transform: rotate(12deg);
+  }
+
+  40% {
+    transform: rotate(-10deg);
+  }
+
+  60% {
+    transform: rotate(6deg);
+  }
+
+  80% {
+    transform: rotate(-4deg);
+  }
+
+  100% {
+    transform: rotate(0);
+  }
+}
+
+.fx-wobble:hover .demo-image, .fx-wobble:focus-visible .demo-image {
+  animation: fxWobble 0.8s ease;
+}
+
+@keyframes fxWobble {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  15% {
+    transform: translateX(-10px) rotate(-3deg);
+  }
+
+  30% {
+    transform: translateX(8px) rotate(3deg);
+  }
+
+  45% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+
+  60% {
+    transform: translateX(4px) rotate(2deg);
+  }
+
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+.fx-shake:hover .demo-image, .fx-shake:focus-visible .demo-image {
+  animation: fxShake 0.5s ease;
+}
+
+@keyframes fxShake {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(-6px, 3px);
+  }
+
+  50% {
+    transform: translate(6px, -3px);
+  }
+
+  75% {
+    transform: translate(-4px, -2px);
+  }
+}
+
+.fx-rubber-band:hover .demo-image, .fx-rubber-band:focus-visible .demo-image {
+  animation: fxRubber 0.8s ease;
+}
+
+@keyframes fxRubber {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.25, 0.75);
+  }
+
+  40% {
+    transform: scale(0.75, 1.25);
+  }
+
+  50% {
+    transform: scale(1.15, 0.85);
+  }
+
+  65% {
+    transform: scale(0.95, 1.05);
+  }
+
+  75% {
+    transform: scale(1.05, 0.95);
+  }
+}
+
+/* — Couleurs / Filtres — */
+.fx-desaturate:hover .demo-image, .fx-desaturate:focus-visible .demo-image {
+  filter: saturate(0.2);
+}
+
+.fx-blur-to-sharp .demo-image {
+  filter: blur(5px);
+}
+
+.fx-blur-to-sharp:hover .demo-image, .fx-blur-to-sharp:focus-visible .demo-image {
+  filter: blur(0);
+}
+
+.fx-opacity-fade .demo-image {
+  opacity: 0.4;
+}
+
+.fx-opacity-fade:hover .demo-image, .fx-opacity-fade:focus-visible .demo-image {
+  opacity: 1;
+}
+
+.fx-fade-out:hover .demo-image, .fx-fade-out:focus-visible .demo-image {
+  opacity: 0.2;
+}
+
+.fx-neon-glow {
+  transition: box-shadow 0.4s ease;
+}
+
+.fx-neon-glow:hover, .fx-neon-glow:focus-visible {
+  box-shadow: 0 0 10px #00ffe0, 0 0 25px #00ffe0, 0 0 45px #00ffe0;
+}
+
+.fx-inner-glow:hover .demo-image, .fx-inner-glow:focus-visible .demo-image {
+  box-shadow: inset 0 0 30px rgba(77, 171, 94, 0.8);
+}
+
+.fx-outer-glow:hover, .fx-outer-glow:focus-visible {
+  box-shadow: 0 0 25px rgba(77, 171, 94, 0.9);
+}
+
+.fx-duotone {
+  position: relative;
+}
+
+.fx-duotone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff006e, #3a86ff);
+  mix-blend-mode: color;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-duotone:hover::after, .fx-duotone:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-color-reveal .demo-image {
+  filter: grayscale(1) brightness(0.7);
+}
+
+.fx-color-reveal:hover .demo-image, .fx-color-reveal:focus-visible .demo-image {
+  filter: none;
+}
+
+.fx-flash:hover .demo-image, .fx-flash:focus-visible .demo-image {
+  animation: fxFlash 0.5s ease;
+}
+
+@keyframes fxFlash {
+  0%, 100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(2.5);
+  }
+}
+
+.fx-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-spotlight::before {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 3;
+  mix-blend-mode: screen;
+  left: 50%;
+  top: 50%;
+}
+
+.fx-spotlight:hover::before {
+  opacity: 1;
+}
+
+.fx-hdr:hover .demo-image, .fx-hdr:focus-visible .demo-image {
+  filter: contrast(1.5) saturate(1.4) brightness(1.1);
+}
+
+/* — Bordures — */
+.fx-border-gradient {
+  position: relative;
+}
+
+.fx-border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #ff006e, #3a86ff, #4dab5e);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.fx-border-gradient:hover::before, .fx-border-gradient:focus-visible::before {
+  opacity: 1;
+}
+
+.fx-outline-reveal {
+  position: relative;
+}
+
+.fx-outline-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: all 0.4s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-outline-reveal:hover::before, .fx-outline-reveal:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fx-corner-reveal {
+  position: relative;
+}
+
+.fx-corner-reveal::before, .fx-corner-reveal::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fff;
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-corner-reveal::before {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+  transform: translate(-8px, -8px);
+}
+
+.fx-corner-reveal::after {
+  bottom: 12px;
+  right: 12px;
+  border-left: none;
+  border-top: none;
+  transform: translate(8px, 8px);
+}
+
+.fx-corner-reveal:hover::before, .fx-corner-reveal:hover::after,
+.fx-corner-reveal:focus-visible::before, .fx-corner-reveal:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.fx-double-border {
+  position: relative;
+}
+
+.fx-double-border::before, .fx-double-border::after {
+  content: '';
+  position: absolute;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-double-border::before {
+  inset: 10px;
+}
+
+.fx-double-border::after {
+  inset: 18px;
+  border-color: var(--accent);
+}
+
+.fx-double-border:hover::before, .fx-double-border:hover::after,
+.fx-double-border:focus-visible::before, .fx-double-border:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-expanding-outline {
+  position: relative;
+}
+
+.fx-expanding-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-expanding-outline:hover::before, .fx-expanding-outline:focus-visible::before {
+  animation: fxOutlineExpand 0.8s ease-out;
+}
+
+@keyframes fxOutlineExpand {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+.fx-moving-border {
+  position: relative;
+}
+
+.fx-moving-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-size: 50% 3px;
+  background-repeat: no-repeat;
+  background-position: -100% 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-moving-border:hover::before, .fx-moving-border:focus-visible::before {
+  animation: fxMovingBorder 2s linear infinite;
+}
+
+@keyframes fxMovingBorder {
+  0% {
+    background-position: -100% 0;
+  }
+
+  50% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* — Overlays — */
+.fx-radial-overlay {
+  position: relative;
+}
+
+.fx-radial-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.85));
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-radial-overlay:hover::after, .fx-radial-overlay:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-split-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-split-overlay::before, .fx-split-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-split-overlay::before {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.fx-split-overlay::after {
+  right: 0;
+  transform: translateX(100%);
+}
+
+.fx-split-overlay:hover::before, .fx-split-overlay:focus-visible::before {
+  transform: translateX(0);
+}
+
+.fx-split-overlay:hover::after, .fx-split-overlay:focus-visible::after {
+  transform: translateX(0);
+}
+
+.fx-curtain-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-curtain-overlay::before, .fx-curtain-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-curtain-overlay::before {
+  top: 0;
+  transform: translateY(-100%);
+}
+
+.fx-curtain-overlay::after {
+  bottom: 0;
+  transform: translateY(100%);
+}
+
+.fx-curtain-overlay:hover::before, .fx-curtain-overlay:focus-visible::before {
+  transform: translateY(0);
+}
+
+.fx-curtain-overlay:hover::after, .fx-curtain-overlay:focus-visible::after {
+  transform: translateY(0);
+}
+
+.fx-sliding-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-sliding-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(77, 171, 94, 0.7);
+  transform: translateX(-100%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-sliding-overlay:hover::after, .fx-sliding-overlay:focus-visible::after {
+  transform: translateX(0);
+}
+
+.fx-diagonal-reveal {
+  position: relative;
+}
+
+.fx-diagonal-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-diagonal-reveal:hover::after, .fx-diagonal-reveal:focus-visible::after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.fx-clip-path-reveal {
+  position: relative;
+}
+
+.fx-clip-path-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  transition: clip-path 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-clip-path-reveal:hover::after, .fx-clip-path-reveal:focus-visible::after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.fx-shutter-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-shutter-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0.8) 10%, transparent 10%, transparent 20%);
+  background-size: 100% 200%;
+  background-position: 0 -100%;
+  transition: background-position 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-shutter-reveal:hover::before, .fx-shutter-reveal:focus-visible::before {
+  background-position: 0 0;
+}
+
+/* — Pan / Floating / Drift — */
+.fx-pan-left .demo-image {
+  transform: scale(1.2) translateX(3%);
+}
+
+.fx-pan-left:hover .demo-image, .fx-pan-left:focus-visible .demo-image {
+  transform: scale(1.2) translateX(-3%);
+}
+
+.fx-pan-right .demo-image {
+  transform: scale(1.2) translateX(-3%);
+}
+
+.fx-pan-right:hover .demo-image, .fx-pan-right:focus-visible .demo-image {
+  transform: scale(1.2) translateX(3%);
+}
+
+.fx-pan-up .demo-image {
+  transform: scale(1.2) translateY(3%);
+}
+
+.fx-pan-up:hover .demo-image, .fx-pan-up:focus-visible .demo-image {
+  transform: scale(1.2) translateY(-3%);
+}
+
+.fx-pan-down .demo-image {
+  transform: scale(1.2) translateY(-3%);
+}
+
+.fx-pan-down:hover .demo-image, .fx-pan-down:focus-visible .demo-image {
+  transform: scale(1.2) translateY(3%);
+}
+
+.fx-image-drift .demo-image {
+  animation: fxDrift 8s ease-in-out infinite alternate;
+}
+
+@keyframes fxDrift {
+  0% {
+    transform: scale(1.15) translate(-2%, 0);
+  }
+
+  100% {
+    transform: scale(1.15) translate(2%, -1%);
+  }
+}
+
+.fx-floating-image .demo-image {
+  animation: fxFloatingImg 5s ease-in-out infinite;
+}
+
+@keyframes fxFloatingImg {
+  0%, 100% {
+    transform: translateY(0) scale(1.05);
+  }
+
+  50% {
+    transform: translateY(-8px) scale(1.05);
+  }
+}
+
+/* — Reveal simples — */
+.fx-square-reveal {
+  position: relative;
+}
+
+.fx-square-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-square-reveal:hover::after, .fx-square-reveal:focus-visible::after {
+  transform: scale(0);
+}
+
+.fx-horizontal-wipe {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-horizontal-wipe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  transform: translateX(0);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-horizontal-wipe:hover::after, .fx-horizontal-wipe:focus-visible::after {
+  transform: translateX(-100%);
+}
+
+.fx-vertical-wipe {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-vertical-wipe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  transform: translateY(0);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-vertical-wipe:hover::after, .fx-vertical-wipe:focus-visible::after {
+  transform: translateY(-100%);
+}
+
+.fx-split-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-split-reveal::before, .fx-split-reveal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--bg-2);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-split-reveal::before {
+  left: 0;
+}
+
+.fx-split-reveal::after {
+  right: 0;
+}
+
+.fx-split-reveal:hover::before, .fx-split-reveal:focus-visible::before {
+  transform: translateX(-100%);
+}
+
+.fx-split-reveal:hover::after, .fx-split-reveal:focus-visible::after {
+  transform: translateX(100%);
+}
+
+.fx-grid-reveal {
+  position: relative;
+}
+
+.fx-grid-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  clip-path: polygon(0 0, 33% 0, 33% 0, 33% 0, 33% 33%, 0 33%, 0 33%, 0 33%,
+      0 0, 33% 0, 33% 33%, 0 33%, 0 33%, 0 66%, 0 66%, 0 66%,
+      0 0, 33% 0, 33% 33%, 0 33%, 0 33%, 0 66%, 0 66%, 33% 66%,
+      33% 0, 66% 0, 66% 33%, 33% 33%, 33% 33%, 33% 66%, 33% 66%, 66% 66%,
+      66% 0, 100% 0, 100% 33%, 66% 33%, 66% 33%, 66% 66%, 66% 66%, 100% 66%,
+      0 66%, 33% 66%, 33% 100%, 0 100%, 0 100%, 0 100%, 0 100%, 0 100%,
+      33% 66%, 66% 66%, 66% 100%, 33% 100%, 33% 100%, 33% 100%, 33% 100%, 33% 100%,
+      66% 66%, 100% 66%, 100% 100%, 66% 100%, 66% 100%, 66% 100%, 66% 100%, 66% 100%);
+  transition: clip-path 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-grid-reveal:hover::after, .fx-grid-reveal:focus-visible::after {
+  clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0);
+}
+
+.fx-mosaic-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-mosaic-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-mosaic-reveal:hover::after, .fx-mosaic-reveal:focus-visible::after {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+.fx-glitch-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-glitch-reveal:hover .demo-image, .fx-glitch-reveal:focus-visible .demo-image {
+  animation: fxGlitchRev 0.3s steps(2) 3;
+}
+
+@keyframes fxGlitchRev {
+  0%, 100% {
+    transform: translate(0);
+    filter: none;
+  }
+
+  25% {
+    transform: translate(-5px, 3px);
+    filter: hue-rotate(180deg) contrast(2);
+  }
+
+  50% {
+    transform: translate(5px, -3px);
+    filter: hue-rotate(90deg) saturate(2);
+  }
+
+  75% {
+    transform: translate(-3px, -2px);
+    filter: hue-rotate(270deg);
+  }
+}
+
+.fx-wave-reveal {
+  position: relative;
+}
+
+.fx-wave-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path 0.7s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-wave-reveal:hover::after, .fx-wave-reveal:focus-visible::after {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 75% 20%, 50% 0, 25% 20%, 0 0);
+}
+
+/* — 3D — */
+.fx-pop-out {
+  overflow: visible;
+}
+
+.fx-pop-out .demo-image {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.fx-pop-out:hover .demo-image, .fx-pop-out:focus-visible .demo-image {
+  transform: scale(1.15) translateZ(50px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+}
+
+.fx-depth-layers {
+  perspective: 1000px;
+}
+
+.fx-depth-layers .demo-image {
+  transition: transform 0.5s ease;
+}
+
+.fx-depth-layers:hover .demo-image, .fx-depth-layers:focus-visible .demo-image {
+  transform: translateZ(60px) rotateX(10deg) rotateY(-10deg);
+}
+
+.fx-glass-3d {
+  position: relative;
+  perspective: 800px;
+}
+
+.fx-glass-3d:hover .demo-image, .fx-glass-3d:focus-visible .demo-image {
+  transform: rotateY(-10deg) rotateX(5deg);
+}
+
+.fx-glass-3d::after {
+  content: '';
+  position: absolute;
+  inset: 20%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateZ(40px) scale(0.9);
+  transition: all 0.5s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-glass-3d:hover::after, .fx-glass-3d:focus-visible::after {
+  opacity: 1;
+  transform: translateZ(40px) scale(1);
+}
+
+.fx-mirror .demo-image {
+  transition: transform 0.5s ease;
+}
+
+.fx-mirror:hover .demo-image, .fx-mirror:focus-visible .demo-image {
+  transform: scaleX(-1);
+}
+
+.fx-shadow-depth {
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.fx-shadow-depth:hover, .fx-shadow-depth:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* — Groupe B — */
+.fx-title-reveal .fx-overlay {
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 2;
+}
+
+.fx-title-reveal .fx-overlay h3 {
+  color: #fff;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.fx-title-reveal:hover .fx-overlay, .fx-title-reveal:focus-visible .fx-overlay {
+  opacity: 1;
+}
+
+.fx-title-reveal:hover .fx-overlay h3, .fx-title-reveal:focus-visible .fx-overlay h3 {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.fx-description-reveal .fx-overlay {
+  background: rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 2;
+}
+
+.fx-description-reveal .fx-overlay p {
+  color: #ddd;
+  font-size: 0.85rem;
+  max-width: 85%;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.fx-description-reveal:hover .fx-overlay, .fx-description-reveal:focus-visible .fx-overlay {
+  opacity: 1;
+}
+
+.fx-description-reveal:hover .fx-overlay p, .fx-description-reveal:focus-visible .fx-overlay p {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.fx-button-reveal .fx-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 2;
+}
+
+.fx-button-reveal .fx-overlay a {
+  padding: 0.6rem 1.4rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transform: translateY(20px) scale(0.9);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.fx-button-reveal:hover .fx-overlay, .fx-button-reveal:focus-visible .fx-overlay {
+  opacity: 1;
+}
+
+.fx-button-reveal:hover .fx-overlay a, .fx-button-reveal:focus-visible .fx-overlay a {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.fx-top-caption .fx-overlay {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 50%);
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1rem 1.2rem;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.fx-top-caption .fx-overlay span {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.fx-top-caption:hover .fx-overlay, .fx-top-caption:focus-visible .fx-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-social-icons .fx-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 2;
+}
+
+.fx-social-icons .fx-overlay .socials {
+  display: flex;
+  gap: 1rem;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.fx-social-icons .fx-overlay .socials span {
+  color: #fff;
+  font-size: 1.5rem;
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.fx-social-icons:hover .fx-overlay, .fx-social-icons:focus-visible .fx-overlay {
+  opacity: 1;
+}
+
+.fx-social-icons:hover .fx-overlay .socials, .fx-social-icons:focus-visible .fx-overlay .socials {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.fx-social-icons:hover .fx-overlay .socials span, .fx-social-icons:focus-visible .fx-overlay .socials span {
+  transform: scale(1);
+}
+
+.fx-social-icons:hover .fx-overlay .socials span:nth-child(2), .fx-social-icons:focus-visible .fx-overlay .socials span:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.fx-social-icons:hover .fx-overlay .socials span:nth-child(3), .fx-social-icons:focus-visible .fx-overlay .socials span:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.fx-metadata-reveal .fx-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 2;
+}
+
+.fx-metadata-reveal .fx-overlay .meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: center;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.fx-metadata-reveal .fx-overlay .meta strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.fx-metadata-reveal .fx-overlay .meta small {
+  color: var(--accent);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.fx-metadata-reveal:hover .fx-overlay, .fx-metadata-reveal:focus-visible .fx-overlay {
+  opacity: 1;
+}
+
+.fx-metadata-reveal:hover .fx-overlay .meta, .fx-metadata-reveal:focus-visible .fx-overlay .meta {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+/* —— Distortion —— */
+.fx-noise-effect {
+  position: relative;
+}
+
+.fx-noise-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100' height='100' filter='url(%23n)' opacity='0.6'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-noise-effect:hover::after, .fx-noise-effect:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-grain-effect {
+  position: relative;
+}
+
+.fx-grain-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-grain-effect:hover::after, .fx-grain-effect:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-wave-distortion:hover .demo-image,
+.fx-wave-distortion:focus-visible .demo-image {
+  animation: fxWaveDist 0.6s ease infinite;
+}
+
+@keyframes fxWaveDist {
+  0%, 100% {
+    transform: skew(0) translateY(0);
+    filter: none;
+  }
+
+  25% {
+    transform: skew(2deg) translateY(-2px);
+    filter: hue-rotate(10deg);
+  }
+
+  75% {
+    transform: skew(-2deg) translateY(2px);
+    filter: hue-rotate(-10deg);
+  }
+}
+
+.fx-turbulence:hover .demo-image,
+.fx-turbulence:focus-visible .demo-image {
+  animation: fxTurbulence 0.3s steps(3) infinite;
+}
+
+@keyframes fxTurbulence {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  33% {
+    transform: translate(-3px, 2px);
+  }
+
+  66% {
+    transform: translate(3px, -2px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.fx-ripple-distortion:hover .demo-image,
+.fx-ripple-distortion:focus-visible .demo-image {
+  animation: fxRippleDist 1s ease infinite;
+}
+
+@keyframes fxRippleDist {
+  0%, 100% {
+    transform: scale(1);
+    filter: none;
+  }
+
+  50% {
+    transform: scale(1.02);
+    filter: blur(0.5px) contrast(1.1);
+  }
+}
+
+.fx-displacement-map:hover .demo-image,
+.fx-displacement-map:focus-visible .demo-image {
+  animation: fxDisplace 0.5s ease infinite alternate;
+}
+
+@keyframes fxDisplace {
+  0% {
+    transform: translateX(-2%);
+    filter: hue-rotate(0);
+  }
+
+  100% {
+    transform: translateX(2%);
+    filter: hue-rotate(15deg);
+  }
+}
+
+.fx-melt-effect:hover .demo-image,
+.fx-melt-effect:focus-visible .demo-image {
+  animation: fxMelt 2s ease-in-out infinite;
+}
+
+@keyframes fxMelt {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+    filter: blur(0);
+  }
+
+  50% {
+    transform: translateY(4%) scaleY(1.05);
+    filter: blur(1px);
+  }
+}
+
+.fx-twist-effect:hover .demo-image,
+.fx-twist-effect:focus-visible .demo-image {
+  animation: fxTwist 1s ease infinite alternate;
+}
+
+@keyframes fxTwist {
+  0% {
+    transform: rotate3d(0, 0, 1, 0deg) scale(1);
+  }
+
+  100% {
+    transform: rotate3d(0, 0, 1, 5deg) scale(1.05);
+  }
+}
+
+.fx-swirl-effect:hover .demo-image,
+.fx-swirl-effect:focus-visible .demo-image {
+  animation: fxSwirl 3s linear infinite;
+}
+
+@keyframes fxSwirl {
+  to {
+    transform: rotate(360deg) scale(1.15);
+  }
+}
+
+.fx-crt-effect {
+  position: relative;
+}
+
+.fx-crt-effect::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0, rgba(0, 0, 0, 0.4) 1px, transparent 1px, transparent 3px);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-crt-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-crt-effect:hover::before, .fx-crt-effect:hover::after,
+.fx-crt-effect:focus-visible::before, .fx-crt-effect:focus-visible::after {
+  opacity: 1;
+}
+
+.fx-crt-effect:hover .demo-image,
+.fx-crt-effect:focus-visible .demo-image {
+  animation: fxCRTFlicker 2s linear infinite;
+}
+
+@keyframes fxCRTFlicker {
+  0%, 100% {
+    filter: brightness(1);
+  }
+
+  2% {
+    filter: brightness(1.2);
+  }
+
+  4% {
+    filter: brightness(0.9);
+  }
+
+  6%, 90% {
+    filter: brightness(1);
+  }
+}
+
+.fx-vhs-effect {
+  position: relative;
+}
+
+.fx-vhs-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(255, 0, 80, 0.1) 2px, rgba(255, 0, 80, 0.1) 3px, transparent 3px, transparent 5px, rgba(0, 200, 255, 0.1) 5px, rgba(0, 200, 255, 0.1) 6px);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-vhs-effect:hover::after, .fx-vhs-effect:focus-visible::after {
+  opacity: 1;
+  animation: fxVHSScan 0.5s linear infinite;
+}
+
+@keyframes fxVHSScan {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 0 20px;
+  }
+}
+
+.fx-vhs-effect:hover .demo-image,
+.fx-vhs-effect:focus-visible .demo-image {
+  animation: fxVHSJitter 0.2s steps(2) infinite;
+}
+
+@keyframes fxVHSJitter {
+  0% {
+    transform: translate(0);
+    filter: saturate(0.8) contrast(1.1);
+  }
+
+  50% {
+    transform: translate(-2px, 1px);
+    filter: saturate(1.3) contrast(0.9);
+  }
+
+  100% {
+    transform: translate(2px, -1px);
+    filter: saturate(0.9) contrast(1.2);
+  }
+}
+
+.fx-thermal-effect:hover .demo-image,
+.fx-thermal-effect:focus-visible .demo-image {
+  filter: sepia(1) hue-rotate(180deg) saturate(3) contrast(1.5);
+}
+
+.fx-halftone {
+  position: relative;
+}
+
+.fx-halftone:hover .demo-image,
+.fx-halftone:focus-visible .demo-image {
+  filter: contrast(2) grayscale(1);
+}
+
+.fx-halftone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #000 1px, transparent 1.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-halftone:hover::after, .fx-halftone:focus-visible::after {
+  opacity: 1;
+}
+
+/* —— Continuous —— */
+.fx-pulse-global .demo-image {
+  animation: fxPulseGlobal 2s ease-in-out infinite;
+}
+
+@keyframes fxPulseGlobal {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.fx-shadow-pulse {
+  animation: fxShadowPulse 2s ease-in-out infinite;
+}
+
+@keyframes fxShadowPulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 8px 30px rgba(77, 171, 94, 0.6);
+  }
+}
+
+.fx-slow-zoom .demo-image {
+  animation: fxSlowZoom 15s ease-in-out infinite alternate;
+}
+
+@keyframes fxSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.2);
+  }
+}
+
+.fx-sway .demo-image {
+  animation: fxSway 4s ease-in-out infinite;
+}
+
+@keyframes fxSway {
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(2deg);
+  }
+
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+
+.fx-wave-cont .demo-image {
+  animation: fxWaveCont 4s ease-in-out infinite;
+}
+
+@keyframes fxWaveCont {
+  0%, 100% {
+    transform: translateY(0) skew(0);
+  }
+
+  25% {
+    transform: translateY(-5px) skew(2deg);
+  }
+
+  75% {
+    transform: translateY(5px) skew(-2deg);
+  }
+}
+
+.fx-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-25deg);
+  animation: fxShimmer 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes fxShimmer {
+  0% {
+    left: -100%;
+  }
+
+  60%, 100% {
+    left: 130%;
+  }
+}
+
+.fx-gradient-shift .demo-image {
+  animation: fxGradShift 6s ease infinite;
+}
+
+@keyframes fxGradShift {
+  0%, 100% {
+    filter: hue-rotate(0);
+  }
+
+  50% {
+    filter: hue-rotate(60deg);
+  }
+}
+
+.fx-color-cycling .demo-image {
+  animation: fxColorCycle 8s linear infinite;
+}
+
+@keyframes fxColorCycle {
+  0% {
+    filter: hue-rotate(0);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.fx-pendulum {
+  transform-origin: top center;
+  animation: fxPendulum 3s ease-in-out infinite;
+}
+
+@keyframes fxPendulum {
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(8deg);
+  }
+
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+
+/* —— Click (toggle classes) —— */
+.fx-click-rotate .demo-image {
+  transition: transform 0.5s ease;
+}
+
+.fx-click-rotate.is-rotated .demo-image {
+  transform: rotate(90deg);
+}
+
+.fx-click-shake.is-shaking .demo-image {
+  animation: fxShake 0.5s ease;
+}
+
+.fx-shatter-effect.is-shattered .demo-image {
+  animation: fxShatter 0.8s ease;
+}
+
+@keyframes fxShatter {
+  0% {
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  30% {
+    transform: scale(1.05) rotate(2deg);
+    filter: blur(2px) contrast(2);
+  }
+
+  60% {
+    transform: scale(0.95) rotate(-2deg);
+    filter: blur(4px) brightness(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* —— Transitions (swap images) —— */
+.fx-slide-swap {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-slide-swap .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.fx-slide-swap:hover .swap-image, .fx-slide-swap:focus-visible .swap-image {
+  transform: translateX(0);
+}
+
+.fx-zoom-swap {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-zoom-swap .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(0);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.fx-zoom-swap:hover .swap-image, .fx-zoom-swap:focus-visible .swap-image {
+  transform: scale(1);
+}
+
+.fx-flip-swap {
+  position: relative;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.fx-flip-swap .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotateY(90deg);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.fx-flip-swap:hover .swap-image, .fx-flip-swap:focus-visible .swap-image {
+  transform: rotateY(0);
+}
+
+.fx-flip-swap .demo-image {
+  transition: transform 0.5s ease;
+}
+
+.fx-flip-swap:hover .demo-image, .fx-flip-swap:focus-visible .demo-image {
+  transform: rotateY(-90deg);
+}
+
+.fx-hover-image-change {
+  position: relative;
+}
+
+.fx-hover-image-change .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.fx-hover-image-change:hover .swap-image,
+.fx-hover-image-change:focus-visible .swap-image {
+  opacity: 1;
+}
+
+.fx-click-reveal, .fx-click-swap {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-click-reveal .swap-image, .fx-click-swap .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.fx-click-reveal.is-swapped .swap-image,
+.fx-click-swap.is-swapped .swap-image {
+  opacity: 1;
+}
+
+/* —— Before / After —— */
+.fx-before-after {
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+}
+
+.fx-before-after .swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 50% 0 0);
+  pointer-events: none;
+}
+
+.fx-before-after::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pct, 50%);
+  width: 2px;
+  background: #fff;
+  transform: translateX(-1px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* —— Reveal SVG/approximations —— */
+.fx-mask-reveal {
+  position: relative;
+}
+
+.fx-mask-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 0%);
+  mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 0%);
+  transition: -webkit-mask-image 0.6s ease, mask-image 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-mask-reveal:hover::after, .fx-mask-reveal:focus-visible::after {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 100%, transparent 100%);
+  mask-image: radial-gradient(circle at 50% 50%, black 100%, transparent 100%);
+}
+
+.fx-liquid-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-liquid-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  border-radius: 50%;
+  transform: scale(3);
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-liquid-reveal:hover::after, .fx-liquid-reveal:focus-visible::after {
+  transform: scale(0);
+}
+
+.fx-pixel-reveal {
+  position: relative;
+}
+
+.fx-pixel-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, var(--bg-2) 0, var(--bg-2) 8%, transparent 8%, transparent 16%),
+    repeating-linear-gradient(90deg, var(--bg-2) 0, var(--bg-2) 8%, transparent 8%, transparent 16%);
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-pixel-reveal:hover::after, .fx-pixel-reveal:focus-visible::after {
+  opacity: 0;
+}
+
+.fx-ascii-effect {
+  position: relative;
+}
+
+.fx-ascii-effect::after {
+  content: '░▒▓█▓▒░░▒▓█';
+  position: absolute;
+  inset: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 1.5rem;
+  color: rgba(77, 171, 94, 0.6);
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: pre;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 3;
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.fx-ascii-effect:hover::after, .fx-ascii-effect:focus-visible::after {
+  opacity: 1;
+}
+
+/* —— 3D / Canvas approximations CSS —— */
+.fx-3d-image-plane {
+  perspective: 1000px;
+}
+
+.fx-3d-image-plane .demo-image {
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.fx-3d-image-plane:hover .demo-image, .fx-3d-image-plane:focus-visible .demo-image {
+  transform: rotateY(-20deg) rotateX(10deg) translateZ(30px);
+  box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.fx-particle-image:hover .demo-image,
+.fx-particle-image:focus-visible .demo-image {
+  animation: fxParticleShake 0.4s steps(4) infinite;
+  filter: contrast(1.2);
+}
+
+@keyframes fxParticleShake {
+  0% {
+    transform: translate(0);
+  }
+
+  25% {
+    transform: translate(-2px, 1px);
+  }
+
+  50% {
+    transform: translate(2px, -1px);
+  }
+
+  75% {
+    transform: translate(-1px, -2px);
+  }
+
+  100% {
+    transform: translate(1px, 2px);
+  }
+}
+
+.fx-image-dissolve:hover .demo-image,
+.fx-image-dissolve:focus-visible .demo-image {
+  animation: fxDissolve 1.5s ease-in-out infinite;
+}
+
+@keyframes fxDissolve {
+  0%, 100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  50% {
+    opacity: 0.4;
+    filter: blur(3px);
+  }
+}
+
+.fx-fluid-simulation:hover .demo-image,
+.fx-fluid-simulation:focus-visible .demo-image {
+  animation: fxFluid 2s ease-in-out infinite;
+}
+
+@keyframes fxFluid {
+  0%, 100% {
+    transform: scale(1) skew(0);
+    filter: blur(0);
+  }
+
+  33% {
+    transform: scale(1.05) skew(2deg);
+    filter: blur(1px);
+  }
+
+  66% {
+    transform: scale(1.02) skew(-2deg);
+    filter: blur(0.5px);
+  }
+}
+
+.fx-water-ripple:hover .demo-image,
+.fx-water-ripple:focus-visible .demo-image {
+  animation: fxWaterRipple 2s ease-in-out infinite;
+}
+
+@keyframes fxWaterRipple {
+  0%, 100% {
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  50% {
+    transform: scale(1.02);
+    filter: blur(0.5px) hue-rotate(10deg);
+  }
+}
+
+.fx-shader-transition:hover .demo-image,
+.fx-shader-transition:focus-visible .demo-image {
+  animation: fxShaderTransition 1s ease-in-out infinite;
+}
+
+@keyframes fxShaderTransition {
+  0%, 100% {
+    filter: hue-rotate(0) contrast(1);
+  }
+
+  50% {
+    filter: hue-rotate(180deg) contrast(1.4);
+  }
+}
+
+.fx-rgb-shader:hover .demo-image,
+.fx-rgb-shader:focus-visible .demo-image {
+  animation: fxRGBShader 0.5s steps(3) infinite;
+}
+
+@keyframes fxRGBShader {
+  0% {
+    filter: drop-shadow(3px 0 0 rgba(255, 0, 0, 0.6)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.6));
+  }
+
+  33% {
+    filter: drop-shadow(-3px 0 0 rgba(255, 0, 0, 0.6)) drop-shadow(3px 0 0 rgba(0, 255, 255, 0.6));
+  }
+
+  66% {
+    filter: drop-shadow(0 3px 0 rgba(0, 255, 0, 0.6)) drop-shadow(0 -3px 0 rgba(255, 0, 255, 0.6));
+  }
+
+  100% {
+    filter: drop-shadow(3px 0 0 rgba(255, 0, 0, 0.6)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.6));
+  }
+}
+
+.fx-image-morphing:hover .demo-image,
+.fx-image-morphing:focus-visible .demo-image {
+  animation: fxMorphing 2s ease-in-out infinite;
+}
+
+@keyframes fxMorphing {
+  0%, 100% {
+    transform: scale(1) rotate(0);
+    filter: none;
+  }
+
+  25% {
+    transform: scale(1.05) rotate(2deg);
+    filter: hue-rotate(30deg);
+  }
+
+  50% {
+    transform: scale(0.95) rotate(-2deg);
+    filter: hue-rotate(180deg) blur(1px);
+  }
+
+  75% {
+    transform: scale(1.02) rotate(1deg);
+    filter: hue-rotate(300deg);
+  }
+}
+
+/* —— Scroll (déclenchés par .in-view) —— */
+.fx-scroll-fade-out .demo-image {
+  opacity: 1;
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.fx-scroll-fade-out.in-view .demo-image {
+  opacity: 0.2;
+  transform: translateY(-20px);
+}
+
+.fx-scroll-zoom-out .demo-image {
+  transform: scale(1);
+  transition: transform 0.8s ease;
+}
+
+.fx-scroll-zoom-out.in-view .demo-image {
+  transform: scale(0.7);
+}
+
+.fx-scroll-parallax .demo-image {
+  transform: scale(1.1) translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.fx-scroll-parallax.in-view .demo-image {
+  transform: scale(1.1) translateY(-10%);
+}
+
+.fx-scroll-reveal {
+  position: relative;
+}
+
+.fx-scroll-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-scroll-reveal.in-view::after {
+  transform: scaleX(1);
+}
+
+.fx-scroll-blur .demo-image {
+  filter: blur(0);
+  transition: filter 0.6s;
+}
+
+.fx-scroll-blur.in-view .demo-image {
+  filter: blur(5px);
+}
+
+.fx-scroll-rotate .demo-image {
+  transform: rotate(0);
+  transition: transform 0.6s;
+}
+
+.fx-scroll-rotate.in-view .demo-image {
+  transform: rotate(15deg) scale(0.9);
+}
+
+.fx-scroll-scale .demo-image {
+  transform: scale(1);
+  transition: transform 0.6s;
+}
+
+.fx-scroll-scale.in-view .demo-image {
+  transform: scale(1.15);
+}
+
+.fx-scroll-morph .demo-image {
+  border-radius: 0;
+  transition: all 0.8s ease;
+}
+
+.fx-scroll-morph.in-view .demo-image {
+  border-radius: 50%;
+  transform: rotate(45deg);
+  filter: hue-rotate(90deg);
+}
+
+/* —— Sticky scroll (placeholder visuel) —— */
+.fx-scroll-sticky .demo-image {
+  transition: transform 0.4s ease;
+}
+
+.fx-scroll-sticky.in-view .demo-image {
+  transform: translateY(-5%) scale(1.05);
+}
+
+/* ─── WebGL : le canvas remplace l'image ─── */
+.demo-tile canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border-radius: inherit;
+}
+
+/* Les effets WebGL n'ont pas besoin des pseudo-éléments CSS approximatifs */
+.demo-tile.fx-fluid-simulation::after,
+.demo-tile.fx-water-ripple::after,
+.demo-tile.fx-displacement-map::after,
+.demo-tile.fx-particle-image::after,
+.demo-tile.fx-image-dissolve::after,
+.demo-tile.fx-image-morphing::after,
+.demo-tile.fx-rgb-shader::after,
+.demo-tile.fx-3d-image-plane::after,
+.demo-tile.fx-shader-transition::after {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FIX FINAL — Canvas WebGL & Fallback
+   ═══════════════════════════════════════════════════════════ */
+
+/* Le canvas se superpose à l'image, il ne la cache plus */
+.demo-tile canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none; /* Laisse la souris interagir avec la carte en dessous */
+}
+
+/* On s'assure que l'image reste visible en fond */
+.demo-tile .demo-image {
+  position: relative;
+  z-index: 0;
+}
+
+/* Neutralise les anciens pseudo-éléments CSS approximatifs */
+.fx-fluid-simulation::after,
+.fx-water-ripple::after,
+.fx-displacement-map::after,
+.fx-particle-image::after,
+.fx-image-dissolve::after,
+.fx-image-morphing::after,
+.fx-rgb-shader::after,
+.fx-3d-image-plane::after,
+.fx-shader-transition::after {
+  display: none !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  body {
+    padding: 1rem 0.75rem 3rem;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .search-row, .filters-row {
+    flex-direction: column;
+  }
+
+  .search-row input, .controls select, .controls button {
+    width: 100%;
+  }
+
+  .modal-demo .demo-tile {
+    width: 95%;
+  }
+
+  .modal-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}
